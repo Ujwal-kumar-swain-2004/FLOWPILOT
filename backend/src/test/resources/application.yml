@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:flowpilot;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+flowpilot:
+  jwt:
+    secret: test-secret-key-with-at-least-thirty-two-characters
+    expiration-minutes: 10
+  cors:
+    allowed-origin: http://localhost:5174

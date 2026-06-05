@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: flowpilot-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/flowpilot}
+    username: ${DATABASE_USER:flowpilot}
+    password: ${DATABASE_PASSWORD:flowpilot}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8090}
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+flowpilot:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-key-change-me-before-production-0123456789}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5174}
